@@ -31,7 +31,7 @@ select { font-size:15px; padding:5px 8px; border:1.5px solid #111; border-radius
 @media (max-width:700px){ .harm { grid-template-columns:repeat(7,90px); } }
 </style></head><body>
 <nav class="cf-nav"><a class="brand" href="index.html">Chord<span>Forge</span></a>
-  <a class="lnk" href="index.html">Spartito</a><a class="lnk" href="accordi.html">Prontuario accordi</a><a class="lnk on" href="teoria.html">Teoria</a></nav>
+  <a class="lnk" href="index.html">Spartito</a><a class="lnk" href="accordi.html">Prontuario accordi</a><a class="lnk on" href="teoria.html">Teoria</a><span class="cf-lang" data-lang-switch data-no-lang></span></nav>
 <div class="cf-wrap">
 
 <div class="cf-card toc noprint">
@@ -108,7 +108,7 @@ select { font-size:15px; padding:5px 8px; border:1.5px solid #111; border-radius
   <p>Sei righe = sei corde (la riga in alto è la 1ª, MI acuto). I numeri dicono quale tasto premere; si leggono da sinistra a destra. Numeri uno sopra l'altro si suonano insieme.</p>
 <pre style="font-family:Menlo,monospace;background:#f6f6f6;padding:8px;border-radius:6px;overflow-x:auto">e|-----0-----0-----|
 B|---1-----1-----1-|
-G|-0-----0-----0---|   ← arpeggio di DO maggiore
+G|-0-----0-----0---|   <span>← arpeggio di DO maggiore</span>
 D|-----------------|
 A|-3---------------|
 E|-----------------|</pre>
@@ -117,9 +117,12 @@ E|-----------------|</pre>
 </div>
 </div>
 
+<script src="lang-en.js"></script>
+<script src="lang.js"></script>
+<script>Lang.start();</script>
 <script src="chords.js"></script>
 <script>
-let nota="it"; try{ nota=localStorage.getItem("cf-nota")||"it"; }catch(e){}
+let nota=Lang.en?"en":"it"; try{ nota=localStorage.getItem("cf-nota")||nota; }catch(e){}
 const N = n => CF.noteName(n, nota);
 const ROOT_OPTS = ["C","C#","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
 // scale: [offset lettera, semitoni]

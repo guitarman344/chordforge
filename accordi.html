@@ -26,7 +26,7 @@ h2 { margin:0 0 10px; }
 @media print { body { background:#fff; } .cf-wrap { margin:0; max-width:none; } .grid { grid-template-columns:repeat(5,1fr); gap:8px; } }
 </style></head><body>
 <nav class="cf-nav"><a class="brand" href="index.html">Chord<span>Forge</span></a>
-  <a class="lnk" href="index.html">Spartito</a><a class="lnk on" href="accordi.html">Prontuario accordi</a><a class="lnk" href="teoria.html">Teoria</a></nav>
+  <a class="lnk" href="index.html">Spartito</a><a class="lnk on" href="accordi.html">Prontuario accordi</a><a class="lnk" href="teoria.html">Teoria</a><span class="cf-lang" data-lang-switch data-no-lang></span></nav>
 <div class="cf-wrap">
   <div class="cf-card noprint">
     <div class="bar">
@@ -41,9 +41,12 @@ h2 { margin:0 0 10px; }
   </div>
   <div class="cf-card"><h2 id="title"></h2><div class="grid" id="grid"></div></div>
 </div>
+<script src="lang-en.js"></script>
+<script src="lang.js"></script>
+<script>Lang.start();</script>
 <script src="chords.js"></script>
 <script>
-let st = { nota:"it", mode:"root", root:"C", type:"maj" };
+let st = { nota:Lang.en?"en":"it", mode:"root", root:"C", type:"maj" };
 try { Object.assign(st, JSON.parse(localStorage.getItem("cf-accordi")||"{}")); st.nota = localStorage.getItem("cf-nota") || st.nota; } catch(e){}
 const N = n => CF.noteName(n, st.nota);
 const save = () => { try { localStorage.setItem("cf-accordi", JSON.stringify(st)); localStorage.setItem("cf-nota", st.nota); } catch(e){} };

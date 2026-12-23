@@ -13,3 +13,7 @@
 .cf-seg button.on { background:#111; color:#fff; }
 @media print { .cf-nav, .noprint { display:none !important; } .cf-card { box-shadow:none; padding:0; } }
 @media (max-width:600px){ .cf-nav { gap:4px 12px; } }
+.cf-lang { margin-left:auto; display:inline-flex; gap:2px; }
+.cf-lang button { border:0; background:none; color:#bbb; font-size:13px; font-weight:700; padding:6px 8px; border-radius:6px; cursor:pointer; }
+.cf-lang button[aria-pressed=true] { background:#f5a524; color:#111; }
+.cf-dg { overflow:visible; }
